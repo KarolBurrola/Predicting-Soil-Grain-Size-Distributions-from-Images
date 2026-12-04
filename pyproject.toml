@@ -1,0 +1,18 @@
+[project]
+name = "predicting-soil-grain-size-distributions-from-images"
+version = "0.1.0"
+description = "Proyecto integrador de Reconocimiento de Patrones (UNISON) - Predicting Soil Grain Size Distributions from Images"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "ipykernel>=6.29.5",
+    "jupyterlab>=4.3.0",
+    "kaggle>=1.6.17",
+    "matplotlib>=3.9.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "pillow>=10.4.0",
+    "scikit-learn>=1.5.0",
+    "scipy>=1.14.0",
+    "seaborn>=0.13.2",
+]

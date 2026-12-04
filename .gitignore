@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+.idea/
+datos/raw/
+datos/*.zip
+datos/*.csv
+kaggle.json
+submission*.csv
