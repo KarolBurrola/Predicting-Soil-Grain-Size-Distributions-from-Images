@@ -1,0 +1,8 @@
+fecha,experimento,descripcion,validacion,emd_validacion,emd_validacion_std,n_muestras,emd_publico,notas
+2026-12-04,02_uniforme,"Curva uniforme 0,10,...,100",GroupKFold por muestra,95.66,30.77,24,111.55871,
+2026-12-04,02_promedio,Curva promedio de entrenamiento,GroupKFold por muestra,89.89,25.26,24,102.37237,
+2026-12-04,02_mediana,Mediana por columna de entrenamiento,GroupKFold por muestra,97.25,37.93,24,,
+2026-12-04,02_ridge_textura,Ridge(alpha=10) con 6 atributos de textura a 4.6 px/mm,GroupKFold por muestra,41.76,27.82,24,78.96527,
+2026-12-04,02_ridge_textura,Ridge(alpha=10) con 6 atributos de textura a 4.6 px/mm,KFold por foto (fuga),37.53,25.04,24,,solo para mostrar la fuga
+2026-12-04,02_ridge_textura,Ridge(alpha=10) con 6 atributos de textura a 4.6 px/mm,Motorola -> Samsung,50.86,32.2,22,,
+2026-12-04,02_ridge_textura,Ridge(alpha=10) con 6 atributos de textura a 4.6 px/mm,Samsung -> Motorola,46.27,24.67,23,,
