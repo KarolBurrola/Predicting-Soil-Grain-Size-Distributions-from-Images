@@ -1,4 +1,3 @@
-"""Validación cruzada agrupada por muestra y bitácora de experimentos."""
 
 from datetime import date
 from pathlib import Path
@@ -14,17 +13,7 @@ RUTA_BITACORA = Path(__file__).resolve().parent.parent / "experimentos.csv"
 
 
 def validar_modelo(fotos, train_labels, crear_modelo, feature_cols, agrupar=True,
-                   phones_train=None, phones_val=None):
-    """Validación cruzada de un modelo que usa una fila por foto.
-
-    agrupar=True  -> GroupKFold por sample_id con un pliegue por muestra:
-                     cada pliegue deja fuera TODAS las fotos de un suelo (correcto).
-    agrupar=False -> KFold por foto: fotos del mismo suelo quedan en ambos lados (fuga).
-    phones_train / phones_val -> entrenar con unas cámaras y validar con otras.
-
-    La predicción de cada muestra es el promedio de las predicciones de sus fotos.
-    Regresa una tabla con la curva predicha y la EMD de cada muestra.
-    """
+                   phones_train=None, phones_val=None, agregacion="mean"):
     size_cols = [c for c in train_labels.columns if c != "sample_id"]
     datos = fotos.merge(train_labels, on="sample_id").reset_index(drop=True)
     X = datos[feature_cols].to_numpy()
@@ -48,9 +37,13 @@ def validar_modelo(fotos, train_labels, crear_modelo, feature_cols, agrupar=True
         modelo.fit(X[idx_train], y[idx_train])
         pred_fotos.loc[idx_val] = ajustar_curva(modelo.predict(X[idx_val]))
 
-    # De fotos a muestras: promedio de las fotos de cada sample_id
+
     pred_fotos["sample_id"] = datos["sample_id"]
-    pred = pred_fotos.dropna().groupby("sample_id")[size_cols].mean()
+    fotos_limpias = pred_fotos.dropna()
+    if agregacion == "median":
+        pred = fotos_limpias.groupby("sample_id")[size_cols].median()
+    else:
+        pred = fotos_limpias.groupby("sample_id")[size_cols].mean()
     pred[size_cols] = ajustar_curva(pred[size_cols].to_numpy())
     reales = train_labels.set_index("sample_id").loc[pred.index, size_cols]
     pred["emd"] = emd_por_muestra(reales.to_numpy(), pred[size_cols].to_numpy())
@@ -58,7 +51,6 @@ def validar_modelo(fotos, train_labels, crear_modelo, feature_cols, agrupar=True
 
 
 def registrar_experimento(experimento, descripcion, validacion, errores, emd_publico=None, notas=""):
-    """Agrega un renglón a experimentos.csv (si ya existía ese experimento, lo reemplaza)."""
     fila = pd.DataFrame([{
         "fecha": date.today().isoformat(),
         "experimento": experimento,
