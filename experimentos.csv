@@ -11,8 +11,11 @@ fecha,experimento,descripcion,validacion,emd_validacion,emd_validacion_std,n_mue
 2026-12-06,03_svr_piramide_base,"SVR(C=30, gamma=scale, epsilon=1) con 6 fracciones DoG, mediana",GroupKFold por muestra,40.69,31.19,24,,
 2026-12-06,03_et_piramide,"ExtraTrees(n=150, profundidad=5) con 6 fracciones DoG, mediana",GroupKFold por muestra,43.28,31.36,24,,
 2026-12-06,03_mlp_piramide,"MLP(32, alpha=1) con 6 fracciones DoG, mediana",GroupKFold por muestra,54.33,29.03,24,,no funciono: sobreajuste con 24 muestras
-2026-12-06,03_svr_piramide_opt,"SVR(C=20.0, gamma=0.03, epsilon=0.5) con 6 fracciones DoG, mediana",GroupKFold por muestra,37.58,27.69,24,85.58833,
+2026-12-06,03_svr_piramide_opt,"SVR(C=20.0, gamma=0.03, epsilon=0.5) con 6 fracciones DoG, mediana",GroupKFold por muestra,37.58,27.69,24,,
 2026-12-06,03_svr_piramide_opt,"SVR(C=20.0, gamma=0.03, epsilon=0.5) con 6 fracciones DoG, mediana",Motorola -> Samsung,43.88,31.92,22,,
 2026-12-06,03_svr_piramide_opt,"SVR(C=20.0, gamma=0.03, epsilon=0.5) con 6 fracciones DoG, mediana",Samsung -> Motorola,41.95,31.63,23,,
 2026-12-06,03_ensamble_svr_et,"Promedio simple SVR + ExtraTrees, mediana por muestra",GroupKFold por muestra,39.94,29.34,24,,no supero al SVR solo
 2026-12-06,03_svr_piramide_promedio,"SVR(C=20.0, gamma=0.03, epsilon=0.5) con 6 fracciones DoG, promedio por muestra",GroupKFold por muestra,38.04,28.09,24,,la mediana es ~0.5 mejor
+2026-12-06,03_svr_logit,"SVR(C=2.0, gamma=0.02, epsilon=0.05) en escala logit, 6 fracciones DoG, mediana",GroupKFold por muestra,36.95,27.81,24,92.08456,
+2026-12-06,03_svr_logit,"SVR(C=2.0, gamma=0.02, epsilon=0.05) en escala logit, 6 fracciones DoG, mediana",Motorola -> Samsung,40.4,31.57,22,,
+2026-12-06,03_svr_logit,"SVR(C=2.0, gamma=0.02, epsilon=0.05) en escala logit, 6 fracciones DoG, mediana",Samsung -> Motorola,41.77,31.35,23,,
