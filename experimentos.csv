@@ -5,7 +5,8 @@ fecha,experimento,descripcion,validacion,emd_validacion,emd_validacion_std,n_mue
 2026-12-04,02_ridge_textura,Ridge(alpha=10) con 6 atributos de textura a 4.6 px/mm,GroupKFold por muestra,41.76,27.82,24,78.96527,
 2026-12-04,02_ridge_textura,Ridge(alpha=10) con 6 atributos de textura a 4.6 px/mm,KFold por foto (fuga),37.53,25.04,24,,solo para mostrar la fuga
 2026-12-04,02_ridge_textura,Ridge(alpha=10) con 6 atributos de textura a 4.6 px/mm,Motorola -> Samsung,50.86,32.2,22,,
-2026-12-04,02_ridge_textura,Ridge(alpha=10) con 6 atributos de textura a 4.6 px/mm,Samsung -> Motorola,46.27,24.67,23,,2026-12-06,03_ridge_sin_brillo,"Ridge(alpha=10) sin brillo, mediana por muestra",GroupKFold por muestra,43.98,27.89,24,,pierde en GKF; entre camaras resultado mixto
+2026-12-04,02_ridge_textura,Ridge(alpha=10) con 6 atributos de textura a 4.6 px/mm,Samsung -> Motorola,46.27,24.67,23,,
+2026-12-06,03_ridge_sin_brillo,"Ridge(alpha=10) sin brillo, mediana por muestra",GroupKFold por muestra,43.98,27.89,24,,pierde en GKF; entre camaras resultado mixto
 2026-12-06,03_ridge_piramide,"Ridge(alpha=10) con 6 fracciones DoG, mediana",GroupKFold por muestra,43.87,27.51,24,,
 2026-12-06,03_svr_piramide_base,"SVR(C=30, gamma=scale, epsilon=1) con 6 fracciones DoG, mediana",GroupKFold por muestra,40.69,31.19,24,,
 2026-12-06,03_et_piramide,"ExtraTrees(n=150, profundidad=5) con 6 fracciones DoG, mediana",GroupKFold por muestra,43.28,31.36,24,,
