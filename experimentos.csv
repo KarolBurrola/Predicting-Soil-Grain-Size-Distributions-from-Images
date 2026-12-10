@@ -13,6 +13,7 @@ fecha,experimento,descripcion,validacion,emd_validacion,emd_validacion_std,n_mue
 2026-12-09,03_ridge_piramide,"Ridge con 6 fracciones DoG, mediana",GroupKFold por muestra,43.87,27.51,24,,
 2026-12-09,03_rf_piramide,"Random Forest con 6 fracciones DoG, mediana",GroupKFold por muestra,41.78,32.28,24,,
 2026-12-09,03_knn_piramide,"KNN con 6 fracciones DoG, mediana",GroupKFold por muestra,41.72,33.02,24,,
+2026-12-09,03_gb_piramide,"Gradient Boosting con 6 fracciones DoG, mediana",GroupKFold por muestra,41.67,30.18,24,,
 2026-12-09,03_svr_piramide_opt,"SVR(C=20.0, gamma=0.03, epsilon=0.5) con 6 fracciones DoG, mediana",GroupKFold por muestra,37.58,27.69,24,,
 2026-12-09,03_svr_piramide_opt,"SVR(C=20.0, gamma=0.03, epsilon=0.5) con 6 fracciones DoG, mediana",Motorola -> Samsung,43.88,31.92,22,,
 2026-12-09,03_svr_piramide_opt,"SVR(C=20.0, gamma=0.03, epsilon=0.5) con 6 fracciones DoG, mediana",Samsung -> Motorola,41.95,31.63,23,,
