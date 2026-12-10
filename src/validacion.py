@@ -65,6 +65,8 @@ def registrar_experimento(experimento, descripcion, validacion, errores, emd_pub
     if RUTA_BITACORA.exists() and RUTA_BITACORA.stat().st_size > 0:
         bitacora = pd.read_csv(RUTA_BITACORA)
         repetido = (bitacora["experimento"] == experimento) & (bitacora["validacion"] == validacion)
+        if emd_publico is None and repetido.any():
+            fila["emd_publico"] = bitacora.loc[repetido, "emd_publico"].iloc[0]
         bitacora = pd.concat([bitacora[~repetido], fila], ignore_index=True)
     else:
         bitacora = fila
