@@ -6,14 +6,14 @@ fecha,experimento,descripcion,validacion,emd_validacion,emd_validacion_std,n_mue
 2026-12-04,02_ridge_textura,Ridge(alpha=10) con 6 atributos de textura a 4.6 px/mm,KFold por foto (fuga),37.53,25.04,24,,solo para mostrar la fuga
 2026-12-04,02_ridge_textura,Ridge(alpha=10) con 6 atributos de textura a 4.6 px/mm,Motorola -> Samsung,50.86,32.2,22,,
 2026-12-04,02_ridge_textura,Ridge(alpha=10) con 6 atributos de textura a 4.6 px/mm,Samsung -> Motorola,46.27,24.67,23,,
-2026-12-06,03_svr_piramide_base,"SVR(C=30, gamma=scale, epsilon=1) con 6 fracciones DoG, mediana",GroupKFold por muestra,40.69,31.19,24,,
-2026-12-06,03_et_piramide,"ExtraTrees(n=150, profundidad=5) con 6 fracciones DoG, mediana",GroupKFold por muestra,43.28,31.36,24,,
 2026-12-09,03_ridge_sin_brillo,"Ridge(alpha=10) sin brillo, mediana por muestra",GroupKFold por muestra,43.98,27.89,24,,pierde en GKF; entre camaras resultado mixto
 2026-12-09,03_mlp_piramide,"Red neuronal (MLP) con 6 fracciones DoG, mediana",GroupKFold por muestra,50.64,26.9,24,,
 2026-12-09,03_ridge_piramide,"Ridge con 6 fracciones DoG, mediana",GroupKFold por muestra,43.87,27.51,24,,
 2026-12-09,03_rf_piramide,"Random Forest con 6 fracciones DoG, mediana",GroupKFold por muestra,41.78,32.28,24,,
 2026-12-09,03_knn_piramide,"KNN con 6 fracciones DoG, mediana",GroupKFold por muestra,41.72,33.02,24,,
 2026-12-09,03_gb_piramide,"Gradient Boosting con 6 fracciones DoG, mediana",GroupKFold por muestra,41.67,30.18,24,,
+2026-12-09,03_et_piramide,"ExtraTrees con 6 fracciones DoG, mediana",GroupKFold por muestra,41.29,30.03,24,,
+2026-12-09,03_svr_piramide_base,"SVR con 6 fracciones DoG, mediana",GroupKFold por muestra,40.1,30.17,24,,
 2026-12-09,03_svr_piramide_opt,"SVR(C=20.0, gamma=0.03, epsilon=0.5) con 6 fracciones DoG, mediana",GroupKFold por muestra,37.58,27.69,24,,
 2026-12-09,03_svr_piramide_opt,"SVR(C=20.0, gamma=0.03, epsilon=0.5) con 6 fracciones DoG, mediana",Motorola -> Samsung,43.88,31.92,22,,
 2026-12-09,03_svr_piramide_opt,"SVR(C=20.0, gamma=0.03, epsilon=0.5) con 6 fracciones DoG, mediana",Samsung -> Motorola,41.95,31.63,23,,
