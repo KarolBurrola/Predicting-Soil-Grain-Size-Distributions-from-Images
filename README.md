@@ -65,7 +65,14 @@ Todo, incluyendo lo que no funcionó, quedó anotado en `experimentos.csv`.
 
 ## 5. El modelo final
 
+Nos quedamos con un **SVR (`C=2, gamma=0.02, epsilon=0.05`) que predice la curva en escala logit**, sobre las 6 fracciones de textura de la pirámide. La receta completa es: reescalar cada foto a 4.6 px/mm, sacar las 6 fracciones, pasar los porcentajes a `z = log(p/(1−p))`, predecir `z` con el SVR, regresar con la sigmoide, unir las fotos de cada suelo con la mediana y ajustar la curva para que sea válida (entre 0 y 100, sin bajar, terminando en 100). Todo eso está tal cual en la libreta 04.
+
+Los hiperparámetros salieron de dos grillas chicas de 3×3 en la libreta 03, elegidas solo con el GroupKFold por muestra. El cambio de cámara lo usamos nada más para verificar que el ganador también aguantaba entre celulares. Nada se eligió mirando el leaderboard de Kaggle, y eso lo podemos sostener: cuando subimos los envíos, el privado se comportó como decía nuestra validación.
+
+Entrenarlo no cuesta nada: los atributos de las ~160 fotos se calculan una sola vez en un par de minutos y el ajuste con los 24 suelos tarda unos segundos en CPU. Usamos semilla fija (42) y dejamos las versiones en `pyproject.toml`, así que cualquiera puede reproducir el envío final siguiendo los comandos del punto 9.
+
 ## 6. El resultado
+
 
 ## 7. Qué haríamos con más tiempo
 
