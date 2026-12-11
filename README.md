@@ -73,14 +73,69 @@ Entrenarlo no cuesta nada: los atributos de las ~160 fotos se calculan una sola 
 
 ## 6. El resultado
 
+Nuestro envío final (`04_final.csv`, el SVR en escala logit) sacó **64.64 en el privado** y 92.08 en el público. Como la competencia ya había cerrado, nuestros envíos son tardíos y no aparecen en la tabla, así que calculamos el lugar equivalente comparando nuestro score privado con la tabla privada final: caemos entre el lugar 699 (64.56) y el 700 (64.65).
+
+No es un lugar alto, pero ganamos con claridad a las líneas base de Kaggle (uniforme 99.92 y promedio 83.61 en el privado), y cada mejora que hicimos se notó en la tabla: el Ridge de la libreta 02 habría quedado más abajo (79.77), el SVR afinado en el lugar 738 (66.56) y el SVR logit en el 700.
+
+Para revisar que la elección del modelo no fue suerte, también subimos los modelos de la comparación de la libreta 03:
+
+| Modelo (mismos 6 atributos) | Validación (GKF) | Público | Privado |
+|---|---|---|---|
+| Red neuronal (MLP) | 50.64 | 122.95 | 118.25 |
+| Ridge | 43.87 | 65.94 | 78.54 |
+| Random Forest | 41.78 | 76.23 | 77.15 |
+| KNN | 41.72 | 73.28 | 75.89 |
+| Gradient Boosting | 41.67 | 82.12 | 78.61 |
+| ExtraTrees | 41.29 | 73.22 | 74.51 |
+| SVR sin afinar | 40.10 | 90.48 | 68.05 |
+| **SVR logit (final)** | **36.95** | 92.08 | **64.64** |
+
+Otra vez el privado siguió el orden de nuestra validación, y el público no: ahí Ridge parece el mejor y el modelo final de los peores. Si hubiéramos elegido con el público, nos habríamos quedado con un modelo 14 puntos peor en el privado.
+
+Capturas en `leaderboard/`: el envío final (`envio_final_logit.png`), los envíos anteriores (`envios_02.png`, `envio_final.png`).
+
+
 
 ## 7. Qué haríamos con más tiempo
+
+Lo primero sería atacar el cambio de cámara, que es donde más perdemos: en validación sacamos 37 y en el privado 64. Probaríamos aumento de datos que imite otras cámaras (desenfoque, ruido, compresión y cambios de color) y, sobre todo, conseguir aunque sea unas cuantas fotos de entrenamiento tomadas con iPhone.
+
+También cambiaríamos los atributos. Nuestras 6 fracciones de textura son fáciles de explicar, pero se quedan cortas; usaríamos una red preentrenada (por ejemplo ResNet o DINOv2) solo para sacar números de cada foto y encima el mismo SVR.
+
+Hay una limitación de fondo que no se arregla con el modelo: a 4.6 px/mm un píxel mide ≈ 0.2 mm, así que la arcilla y el limo (menos de 0.063 mm) no se ven en la foto y el modelo los adivina por la textura general. Las fotos de prueba tienen mucha más resolución (14 a 19.5 px/mm), pero no la podemos aprovechar porque las de entrenamiento vienen reducidas, con fotos de entrenamiento a resolución completa se podría medir el grano fino directamente.
+
+Por último, probaríamos un modelo que respete por construcción que la curva siempre sube (por ejemplo, predecir cuánto material hay en cada intervalo en vez de la curva acumulada) y reportaríamos la incertidumbre de cada predicción, porque con 24 suelos un solo número dice poco.
+
 
 ## 8. Equipo y uso de IA
 
 | Integrante | Usuario de Kaggle | Aportación principal |
 | --- | --- | --- |
-| Karol Burrola | `karolburrola` |  |
-| Melina González | `melinagonzlez` |  |
+| Karol Burrola | `karolburrola` | Estructura del repositorio y libreta 01 (exploración). Primera versión de la libreta 03 (pirámide de textura, SVR, grilla de hiperparámetros, ensamble) y de la libreta 04. Gráficas de apoyo en las libretas 03 y 04.  |
+| Melina González | `melinagonzlez` | Libreta 02 (métrica, validación agrupada, líneas base y primeros envíos). Correcciones de las libretas 03 y 04, SVR en escala logit, comparación de los 7 modelos, arreglo de la bitácora y envíos a Kaggle.  |
+
+Usamos IA para comprender el problema (la curva granulométrica, la métrica EMD y la validación agrupada por suelo) y para darnos una idea del flujo de trabajo y de cómo abordar cada libreta.
+Las decisiones las tomamos con la validación y cada resultado lo corrimos y revisamos nosotras. No copiamos libretas públicas de Kaggle.
 
 ## 9. Cómo reproducirlo
+
+Se necesita [uv](https://docs.astral.sh/uv/) y una cuenta de Kaggle inscrita en la competencia (*Late Submission* y aceptar las reglas). El token de la API (`kaggle.json`, en Kaggle → Settings → API → Create New Token) va en `~/.kaggle/kaggle.json` (en Windows, `C:\Users\<usuario>\.kaggle\kaggle.json`).
+
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/KarolBurrola/Predicting-Soil-Grain-Size-Distributions-from-Images.git
+cd Predicting-Soil-Grain-Size-Distributions-from-Images
+
+# 2. Crear el entorno con las versiones de pyproject.toml / uv.lock
+uv sync
+
+# 3. Descargar los datos de Kaggle a datos/raw/
+uv run python datos/descargar.py
+
+# 4. Correr las libretas en orden (la 03 tarda unos minutos)
+uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 libretas/01-exploracion.ipynb
+uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 libretas/02-validacion-y-linea-base.ipynb
+uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 libretas/03-modelos.ipynb
+uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 libretas/04-envio-final.ipynb
+```
+
